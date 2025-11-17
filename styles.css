@@ -1,0 +1,587 @@
+/* ==========================================================================
+   1. Variables y Configuración Global
+   ========================================================================== */
+
+:root {
+  /* Paleta de Colores (Modo Claro) */
+  --color-primario: #4a6cf7;
+  --color-primario-hover: #3a58d6;
+  --color-secundario: #e2e8f0;
+  --color-secundario-hover: #cbd5e1;
+  --color-texto-principal: #1a202c;
+  --color-texto-secundario: #4a5568;
+  --color-fondo: #f7fafc;
+  --color-superficie: #ffffff;
+  --color-borde: #e2e8f0;
+  --color-exito: #38a169;
+  --color-peligro: #e53e3e;
+  --color-aviso: #dd6b20;
+
+  /* Tipografía */
+  --fuente-principal: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Sombras */
+  --sombra-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sombra-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --sombra-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Transiciones */
+  --transicion-rapida: all 0.2s ease-in-out;
+
+  /* Radios de Borde */
+  --radio-borde: 0.5rem;
+}
+
+/* ==========================================================================
+   2. Modo Oscuro
+   ========================================================================== */
+
+body[dark-mode='dark'] {
+  --color-primario: #60a5fa;
+  --color-primario-hover: #3b82f6;
+  --color-secundario: #334155;
+  --color-secundario-hover: #475569;
+  --color-texto-principal: #f8fafc;
+  --color-texto-secundario: #94a3b8;
+  --color-fondo: #0f172a;
+  --color-superficie: #1e293b;
+  --color-borde: #334155;
+}
+
+/* ==========================================================================
+   3. Estilos Base y Reseteo
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ==========================================================================
+   4. Layout Principal
+   ========================================================================== */
+
+.header-principal {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--sombra-sm);
+  transition: var(--transicion-rapida);
+}
+
+.contenedor-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-principal h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.contenido-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   5. Componentes Reutilizables (Botones, Tarjetas)
+   ========================================================================== */
+
+.btn-primario, .btn-secundario, .btn-toggle, .btn-cerrar {
+  border: none;
+  border-radius: var(--radio-borde);
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+  font-family: inherit;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: white;
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+.btn-secundario {
+  background-color: var(--color-secundario);
+  color: var(--color-texto-principal);
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-secundario-hover);
+}
+
+.btn-primario:disabled, .btn-secundario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-toggle, .btn-cerrar {
+  background: none;
+  font-size: 1.5rem;
+  padding: 0.25rem;
+  color: var(--color-texto-secundario);
+}
+
+.btn-toggle:hover, .btn-cerrar:hover {
+  color: var(--color-texto-principal);
+}
+
+/* Estilos de foco para accesibilidad */
+:is(.btn-primario, .btn-secundario, .btn-toggle, .btn-cerrar, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* Paneles y Tarjetas */
+.panel-tareas, .panel-pomodoro, .estadisticas, .progreso-semanal {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-md);
+  transition: var(--transicion-rapida);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   6. Sección de Estadísticas
+   ========================================================================== */
+
+.grid-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-estadistica {
+  background-color: var(--color-fondo);
+  padding: 1rem;
+  border-radius: var(--radio-borde);
+  text-align: center;
+  border: 1px solid var(--color-borde);
+}
+
+.tarjeta-estadistica h3 {
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.numero-estadistica {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+/* ==========================================================================
+   7. Layout de Paneles Principales (Tareas y Pomodoro)
+   ========================================================================== */
+
+.grid-principal {
+  display: grid;
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   8. Panel de Tareas
+   ========================================================================== */
+
+.filtros-tareas {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtros-tareas button {
+  background: none;
+  border: 1px solid var(--color-borde);
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+  transition: var(--transicion-rapida);
+}
+
+.filtros-tareas button:hover {
+  background-color: var(--color-secundario);
+  color: var(--color-texto-principal);
+}
+
+.filtros-tareas .filtro-activo {
+  background-color: var(--color-primario);
+  color: white;
+  border-color: var(--color-primario);
+}
+
+.lista-tareas .empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--color-texto-secundario);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio-borde);
+}
+
+.item-tarea, 
+.contenido-tarea, 
+.detalles-tarea{
+    display: flex;
+}
+
+.detalles-tarea{
+    justify-content: space-around;
+    width: 100%;
+}
+
+.empty-state p {
+  font-size: 1rem;
+}
+
+/* Estilos para una tarea individual (a ser generada por JS) */
+.tarea {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-borde);
+  gap: 1rem;
+  transition: background-color 0.2s;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.tarea:last-child {
+  border-bottom: none;
+}
+
+.tarea.completada .titulo-tarea-item {
+  text-decoration: line-through;
+  color: var(--color-texto-secundario);
+}
+
+.checkbox-tarea {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.contenido-tarea {
+  flex-grow: 1;
+}
+
+.prioridad-alta { border-left: 4px solid var(--color-peligro); }
+.prioridad-media { border-left: 4px solid var(--color-aviso); }
+.prioridad-baja { border-left: 4px solid var(--color-exito); }
+
+/* ==========================================================================
+   9. Panel Pomodoro
+   ========================================================================== */
+
+.temporizador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.circulo-temporizador {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  border: 8px solid var(--color-primario);
+  box-shadow: var(--sombra-lg), inset 0 0 15px rgba(0,0,0,0.1);
+}
+
+.tiempo-restante {
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.controles-temporizador, .modo-temporizador {
+  display: flex;
+  gap: 1rem;
+}
+
+.modo-temporizador button {
+  background: var(--color-secundario);
+  color: var(--color-texto-secundario);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+}
+
+.modo-temporizador .modo-activo {
+  background: var(--color-primario);
+  color: white;
+  font-weight: 600;
+}
+
+.sesiones-completadas {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   10. Progreso Semanal
+   ========================================================================== */
+
+.grafico-semanal {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  padding: 1rem 0;
+  gap: 0.5rem;
+}
+
+.barra-dia {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.barra-progreso {
+  width: 70%;
+  max-width: 40px;
+  background-color: var(--color-secundario);
+  border-radius: 0.25rem;
+  transition: height 0.5s ease-out;
+}
+
+.barra-dia.activo .barra-progreso {
+  background-color: var(--color-primario);
+}
+
+.etiqueta-dia {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+/* ==========================================================================
+   11. Modal
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-contenido {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-lg);
+  width: 90%;
+  max-width: 500px;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.modal.visible .modal-contenido {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+}
+
+.formulario-tarea {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.campo-formulario {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.campo-formulario label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.campo-formulario input,
+.campo-formulario textarea,
+.campo-formulario select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transicion-rapida);
+}
+
+.campo-formulario input:focus,
+.campo-formulario textarea:focus,
+.campo-formulario select:focus {
+  border-color: var(--color-primario);
+  background-color: var(--color-superficie);
+}
+
+.acciones-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-borde);
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   12. Animaciones
+   ========================================================================== */
+
+.notificacion {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(150%);
+  background-color: var(--color-texto-principal);
+  color: var(--color-fondo);
+  padding: 1rem 2rem;
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-lg);
+  z-index: 200;
+  transition: transform 0.4s cubic-bezier(0.215, 0.610, 0.355, 1), opacity 0.4s;
+  opacity: 0;
+}
+
+.notificacion.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+.item-tarea.fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+
+/* ==========================================================================
+   13. Diseño Responsivo (Mobile-First)
+   ========================================================================== */
+
+/* Tablet y pantallas pequeñas (a partir de 768px) */
+@media (min-width: 768px) {
+  .header-principal h1 {
+    font-size: 1.5rem;
+  }
+
+  .grid-principal {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+
+  .panel-pomodoro {
+    position: sticky;
+    top: 80px; /* Altura del header + un poco de margen */
+  }
+}
+
+/* Escritorio y pantallas grandes (a partir de 1024px) */
+@media (min-width: 1024px) {
+  .contenido-principal {
+    padding: 2rem;
+  }
+
+  .grid-estadisticas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
